@@ -1,0 +1,25 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Downloading source code from GitHub'
+            }
+        }
+
+        stage('Gitleaks Secret Scan') {
+            steps {
+                echo 'Starting Gitleaks Security Scan'
+
+                sh 'gitleaks dir . --redact'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building DevOps Hub Application'
+            }
+        }
+    }
+}
